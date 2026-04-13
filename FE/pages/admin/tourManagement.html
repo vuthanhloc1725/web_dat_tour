@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../../assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../../assets/css/client/reset.css">
+
+    <link rel="stylesheet" href="../../assets/css/admin/baseAdmin.css">
+    <link rel="stylesheet" href="../../assets/css/admin/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/admin/headerAdmin.css">
+    <link rel="stylesheet" href="../../assets/css/admin/tourManagement.css">
+
+
+
+</head>
+
+<body class="tourManagement">
+    <header id="headerAdmin"></header>
+    <div class="container-fluid">
+
+        <div class="row">
+            <div class="col-xl-2">
+                <div id="dashboard"></div>
+            </div>
+            <div class="col-xl-10">
+                <div class="main-content">
+                    <div class="box-head"> <!-- về sau tách a component riêng và truyền tham số vào  -->
+                        <div class="box-head__content">
+                            <h1 class="box-head__title">Quản lý Tours</h1>
+                            <p class="box-head__desc">Quản lý tất cả các tour du lịch</p>
+                        </div>
+                        <button class="add-tour"> <i class="fa-solid fa-plus"></i>Thêm tour mới</button>
+                    </div>
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input class="search-bar" type="text" placeholder="Tìm kiếm tour...">
+                    </div>
+                    <div class="tab-container">
+                        <button class="tab availableTour active">Tour đang hoạt động</button>
+                        <button class="tab deletedTour">Tour dừng hoạt động</button>
+                    </div>
+                    <div class="row" id="tour-list"></div>
+                    <div class="row">
+                        <div class="col-12">
+                            <ul class="pagination justify-content-center" id="pagination"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="addTourModal" class="modalDialog d-none">
+        <div class="modal__content modal--large">
+            <i class="fa-solid fa-xmark closeIcon" id="closeAddTourModal"></i>
+            <div class="modal__header">
+                <h4 class="modal__title">Thêm Tour Mới</h4>
+            </div>
+            <div class="modal__body">
+                <form id="createTourForm">
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <label>Tên Tour *</label>
+                            <input type="text" class="form-control" name="tourName" required>
+                        </div>
+                        <div class="form-group col-md-2">
+                            <label>Số ngày *</label>
+                            <input type="number" class="form-control" name="durationDays" min="1" step="1" value="1"
+                                required>
+                        </div>
+                        <div class="form-group col-md-2">
+                            <label>Số đêm *</label>
+                            <input type="number" class="form-control" name="nights" min="0" step="1" value="1" required>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Giá *</label>
+                            <input type="text" class="form-control" name="price" required>
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Số người tối đa *</label>
+                            <input type="number" class="form-control" name="maxPeople" min="1" step="1" value="1"
+                                required>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Nơi khởi hành *</label>
+                            <input type="text" class="form-control" name="departurePlace" required>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Điểm đến *</label>
+                            <input type="text" class="form-control" name="destination" required>
+                        </div>
+
+                        <div class="form-group col-md-12">
+                            <label>Ảnh</label>
+                            <input type="file" class="form-control" name="image">
+                        </div>
+                        <div class="form-group col-md-12 radio-tour-type">
+                            <div class="box-tour-type">
+                                <input type="radio" id="vip" name="tour__type" value="true">
+                                <label for="vip">Tour VIP</label>
+                            </div>
+
+                            <div class="box-tour-type">
+                                <input type="radio" id="normal" name="tour__type" value="false" checked>
+                                <label for="normal">Tour Thường</label>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-12">
+                            <label>Mô tả chi tiết</label>
+                            <textarea class="form-control" name="description" rows="5"></textarea>
+                        </div>
+
+                        <hr class="w-100">
+
+                        <div class="form-group col-md-12">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="fw-bold">Dịch vụ bao gồm</label>
+                                <button type="button" class="btn btn-sm btn-outline-primary" id="addIncludeBtn">
+                                    <i class="fa-solid fa-plus"></i> Thêm dịch vụ
+                                </button>
+                            </div>
+                            <div id="include-container" class="d-flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <hr class="w-100">
+
+                        <div class="form-group col-md-12">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="fw-bold">Lịch trình chi tiết</label>
+                                <button type="button" class="btn btn-sm btn-outline-success" id="addDayBtn">
+                                    <i class="fa-solid fa-calendar-plus"></i> Thêm ngày
+                                </button>
+                            </div>
+                            <div id="schedule-container"></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal__footer">
+                <button class="cancel-btn" id="cancelAddTourBtn">Hủy</button>
+                <button class="confirm-btn" id="saveTourBtn">Lưu Tour</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="../../assets/bootstrap/jquery.slim.min.js"></script>
+    <script src="../../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { loadAdminLayout } from "../../component/js/layoutAdmin.js";
+        import { setActive } from "../../component/js/active.js";
+        import { initAuthAdmin } from "../../assets/js/auth/admin/headerAdmin.js";
+        import "../../assets/js/admin/tour/tourManagement.js";
+
+        await loadAdminLayout();
+        initAuthAdmin();
+        setActive();
+    </script>
+</body>
+
+</html>

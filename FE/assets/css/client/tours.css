@@ -1,0 +1,66 @@
+/* Section One */
+.section-one {
+    padding-top: 30px;
+}
+
+.section-one .title-one {
+    font-size: 30px;
+}
+
+.section-one .desc-one {
+    font-size: 15px;
+}
+
+/* End Section One */
+/* Section Two */
+.section-two .wrapper {
+    display: flex;
+}
+
+.section-two .search-box {
+    border: #ddd solid 1px;
+    padding: 0 10px;
+    border-radius: 8px;
+    margin-right: 15px;
+    width: 800px;
+}
+
+.section-two .search-box i {
+    color: #ddd;
+    margin-right: 5px;
+}
+
+.section-two .search-bar {
+    width: 95%;
+    border-radius: 8px;
+    border: none;
+    background: #ddd;
+    height: 43px;
+    outline: none;
+}
+
+.section-two .filter {
+    display: flex;
+    align-items: center;
+    background: #F0F0F0;
+    padding: 10px;
+    border-radius: 8px;
+    margin-right: 10px;
+}
+
+.section-two .filter i {
+    margin-right: 10px;
+}
+
+.filter .price-filter,
+.filter .region-filter {
+    background: #F0F0F0;
+    border: none;
+    outline: none;
+}
+
+/* End Section Two */
+
+.tour {
+    margin-bottom: 20px;
+}

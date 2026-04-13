@@ -1,0 +1,209 @@
+i {
+    margin-right: 3px;
+}
+
+ul {
+    padding: 0;
+}
+
+.main {
+    background: #F9FAFB;
+    padding: 20px;
+}
+
+.title-page {
+    border-bottom: 1px solid #ddd;
+    padding: 20px;
+}
+
+.title-page .desc {
+    margin-bottom: 20px;
+}
+
+.tab-container {
+    display: inline-flex;
+    background: #e0e0e0;
+    border-radius: 25px;
+    padding: 4px;
+}
+
+.tab {
+    padding: 8px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+}
+
+.tab.active {
+    background: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.search {
+    display: flex;
+    align-items: center;
+}
+
+.search-box {
+    background: #ddd;
+    padding: 5px;
+    border-radius: 8px;
+    width: 100%;
+}
+
+.search-box .search-bar {
+    border: none;
+    background: #ddd;
+    height: 40px;
+    width: 95%;
+    outline: none;
+}
+
+/* Data */
+.bk-box {
+    display: flex;
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.bk-box .tour__image img {
+    width: 400px;
+    height: 200px;
+    border-radius: 8px;
+    object-fit: cover;
+    margin-right: 100px;
+}
+
+.tour__image {
+    position: relative;
+}
+
+.tour__image .vip-badge {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    background: rgb(225, 225, 58);
+    padding: 2% 10px;
+    color: #fff;
+    border-radius: 8px;
+}
+
+.bk-box .content {
+    position: relative;
+    flex: 1;
+}
+
+.bk-box .content .title .nameTour {
+    font-weight: 600;
+    font-size: 20px;
+}
+
+.bk-box .content .title {
+    margin-bottom: 10px;
+}
+
+.bk-box .list {
+    display: flex;
+    list-style-type: none;
+    margin-bottom: 10px;
+}
+
+.bk-box .list li {
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+}
+
+.bk-box .list li .list-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.bk-box .list li .list-item .infor {
+    width: 100px;
+}
+
+.bk-box .cost-box {
+    display: flex;
+    justify-content: space-between;
+}
+
+.status {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+}
+
+.comming {
+    background: green;
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 8px;
+}
+
+.pending {
+    background: rgb(181, 181, 82);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 8px;
+}
+
+.cancelled-status {
+    background: rgb(255, 34, 34);
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 8px;
+}
+
+.done {
+    background: grey;
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 8px;
+}
+
+.money {
+    font-weight: 600;
+    font-size: 20px;
+    color: #FFAD6A;
+}
+
+.book-again .book {
+    width: 100%;
+    background: grey;
+    text-decoration: none;
+}
+
+.btn1 {
+    display: inline-block;
+    /* rieng cho the a */
+    padding: 8px 12px;
+    border: none;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    color: #fff;
+    font-weight: 500;
+}
+
+.approa .detail {
+    background-color: #007bff;
+    width: 48%;
+    text-decoration: none;
+
+}
+
+.approa .cancel {
+    background-color: red;
+    width: 48%;
+}
+
+.approa .cancel:hover {
+    color: rgb(180, 29, 29);
+}
+
+/* End Data */

@@ -1,0 +1,108 @@
+/* Section One */
+.section-one {
+    background: #2C6DFC;
+    color: #fff;
+
+}
+
+.section-one .wrapper-one {
+    padding: 80px;
+    text-align: center;
+}
+
+.section-one .inner-desc {
+    font-size: 18px;
+    padding: 15px;
+}
+
+/* End Section One */
+/* Section Two */
+.section-two {
+    background: #F9FAFB;
+    text-align: center;
+}
+
+.section-two .box {
+    margin-top: -50px;
+    height: 170px;
+    width: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+    align-items: center;
+}
+
+.section-two .box i {
+    font-size: 40px;
+    color: #2C6DFC;
+    margin-bottom: 20px;
+}
+
+.section-two .box .box-title {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.section-two .box .box-content {
+    font-size: 13px;
+}
+
+/* End Section Two */
+/* Section Three */
+.section-three {
+    background: #F9FAFB;
+    padding: 100px;
+}
+
+.section-three .form-title {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.section-three .message-form {
+    border: #E5E5E5 solid 1px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.section-three .message-form label {
+    font-weight: 600;
+}
+
+.section-three .message-form input {
+    border-width: 0;
+    background: #F3F3F5;
+}
+
+.section-three .message-form #message {
+    border-width: 0;
+    background: #F3F3F5;
+}
+
+.section-three iframe {
+    border-radius: 8px;
+    border-width: 0;
+}
+
+.section-three .why-us {
+    border: #E5E5E5 solid 1px;
+    background: #fff;
+    border-radius: 8px;
+    width: 600px;
+    margin-top: 20px;
+    padding: 30px;
+}
+
+.section-three .whyus-title {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.section-three .why-us i {
+    color: #2C6DFC;
+    margin-bottom: 15px;
+}
+
+/* End Section Three */

@@ -1,0 +1,308 @@
+body {
+    position: relative;
+}
+
+.tour-box {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+}
+
+.info-box {
+    background: #f5f5f5;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.info-box i {
+    font-size: 24px;
+    color: #0d6efd;
+    margin-bottom: 10px;
+}
+
+.booking-box {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+}
+
+.price-label {
+    color: #666;
+}
+
+#tour-price {
+    color: #2563eb;
+}
+
+.departure-item {
+    display: flex;
+    justify-content: space-between;
+    background: #f5f7fb;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-top: 8px;
+}
+
+.status-open {
+    background: #d4edda;
+    color: #2e7d32;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.status-close {
+    background: #f8d7da;
+    color: #c62828;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.refund-note {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #666;
+}
+
+/* hero */
+.tour-hero {
+    height: 340px;
+    width: 100%;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: relative;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.tour-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.55) 40%, rgba(0, 0, 0, 0.7) 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px 60px;
+}
+
+.tour-hero .back-link {
+    color: rgba(255, 255, 255, 0.9);
+    width: 100px;
+    background: transparent;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.tour-hero-content h1 {
+    font-size: 38px;
+    margin: 0 0 8px 0;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.tour-hero-content p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 15px;
+}
+
+
+.tour-box {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    margin-top: -60px;
+    box-shadow: 0 6px 18px rgba(18, 24, 50, 0.03);
+}
+
+.booking-box {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    margin-top: -60px;
+    box-shadow: 0 6px 18px rgba(18, 24, 50, 0.03);
+}
+
+/* responsive tweaks */
+@media (max-width: 991px) {
+    .tour-hero {
+        height: 220px;
+    }
+
+    .tour-hero-overlay {
+        padding: 18px 24px;
+    }
+
+    .tour-hero-content h1 {
+        font-size: 24px;
+    }
+
+    .tour-box,
+    .booking-box {
+        margin-top: 20px;
+    }
+}
+
+/* Modal */
+.modalDialog {
+    position: fixed;
+    inset: 0;
+    top: 50px;
+    height: 100vh;
+    width: 100vw;
+    background: rgba(0, 0, 0, 0.6);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal__content {
+    width: 400px;
+    position: relative;
+    background: #fff;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.modal__content i {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.modal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.modal__body {
+    margin: 15px 0;
+}
+
+.cost {
+    display: flex;
+    justify-content: space-between;
+}
+
+.cost .totalAmount {
+    font-weight: 600;
+    color: #FFAD6A;
+}
+
+.modal__footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.cancel-btn {
+    border: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+    width: 70px;
+    margin-right: 10px;
+}
+
+.confirm-btn {
+    border: none;
+    padding: 5px 10px;
+    background: #0d6efd;
+    color: #fff;
+    border-radius: 8px;
+}
+
+/* End Modal */
+
+
+/* Custom Select Wrapper */
+.custom-select-wrapper {
+    position: relative;
+    user-select: none;
+    cursor: pointer;
+}
+
+.custom-select-trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: #f8f9fa;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.custom-options {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #dee2e6;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: none;
+    z-index: 1000;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.custom-select-wrapper.open .custom-options {
+    display: block;
+}
+
+.custom-option {
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f1f1f1;
+    transition: background 0.2s;
+}
+
+.custom-option:hover {
+    background: #f8f9fa;
+}
+
+.custom-option.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: #fcfcfc;
+}
+
+/* Badges */
+.status-badge {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.status-open {
+    background: #d4edda;
+    color: #155724;
+}
+
+/* Còn chỗ */
+.status-full {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Hết chỗ */

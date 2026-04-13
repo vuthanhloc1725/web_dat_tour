@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../../assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../../assets/css/client/reset.css">
+    <link rel="stylesheet" href="../../assets/css/client/base.css">
+    <link rel="stylesheet" href="../../assets/css/client/tourDetail.css">
+</head>
+
+<body>
+    <div id="header"></div>
+    <div class="tour-image">
+        <div class="container">
+            <div id="tour-hero" class="tour-hero">
+                <div class="tour-hero-overlay">
+                    <button class="back-link" onclick="history.back()">← Quay lại</button>
+                    <div class="tour-hero-content">
+                        <h1 id="hero-title">Tour name</h1>
+                        <p id="hero-destination"><i class="fa-solid fa-location-dot"></i> Destination</p>
+                    </div>
+                </div>
+            </div>
+            <div class="container mt-4">
+                <div class="row">
+
+                    <div class="col-lg-8" id="left-content"></div>
+
+                    <div class="col-lg-4" id="right-sidebar"></div>
+
+                </div>
+            </div>
+        </div>
+        <div class="modalDialog d-none">
+            <div class="modal__content">
+                <i class="fa-solid fa-xmark closeIcon"></i>
+                <div class="modal__header">
+                    <h4 class="modal__title">Đặt tour</h4>
+                </div>
+                <div class="modal__body">
+                    <form action="" class="book-form">
+                        <div class="form-group">
+                            <label for="name">Họ và tên *</label>
+                            <input type="text" class="form-control" id="name" placeholder="Nguyễn Văn A" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="sdt">Số điện thoại *</label>
+                            <input type="text" class="form-control" id="sdt" placeholder="+84 912 345 678" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="text" class="form-control" id="email"
+                                placeholder="email@example.com (tùy chọn)">
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Địa chỉ</label>
+                            <input type="text" class="form-control" id="address" placeholder="Địa chỉ (tùy chọn)">
+                        </div>
+                        <div class="form-group position-relative">
+                            <label>Ngày khởi hành *</label>
+                            <div class="custom-select-wrapper" id="departure-select">
+                                <div class="custom-select-trigger">
+                                    <span id="selected-date-text">Chọn ngày khởi hành</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </div>
+                                <div class="custom-options" id="departure-options">
+                                </div>
+                            </div>
+                            <input type="hidden" id="selected-departure-id" data-id="">
+                        </div>
+                        <div class="form-group">
+                            <label for="customers">Số lượng khách</label>
+                            <input type="number" class="form-control" id="customers" min="1" value="1" step="1">
+                        </div>
+                        <div class="cost">
+                            <p class="costLabel">Tổng tiền:</p>
+                            <p class="totalAmount"></p>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal__footer">
+                    <button class="cancel-btn">Hủy</button>
+                    <button class="confirm-btn">Xác nhận</button>
+                </div>
+            </div>
+        </div>
+        <div id="footer"></div>
+        <script src="../../assets/bootstrap/jquery.slim.min.js"></script>
+        <script src="../../assets/bootstrap/bootstrap.bundle.min.js"></script>
+        <script type="module">
+            import { loadLayout } from "../../component/js/loadPageUser.js";
+            import { initAuth } from "../../assets/js/auth/client/header.js";
+            import "../../assets/js/client/tourDetail.js"
+            await loadLayout();
+            initAuth();
+
+        </script>
+</body>
+
+</html>

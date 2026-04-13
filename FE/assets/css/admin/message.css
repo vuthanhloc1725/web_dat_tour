@@ -1,0 +1,255 @@
+/* STAT BOX*/
+.stat {
+    margin-top: 20px;
+}
+
+.stat-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #eee;
+    height: 100%;
+}
+
+.stat-box__title {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.stat-box__content {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* 
+   SEARCH
+ */
+
+.search {
+    margin: 25px 0;
+}
+
+.search-box {
+    position: relative;
+    max-width: 100%;
+}
+
+.search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+}
+
+.search-bar {
+    width: 100%;
+    padding: 10px 12px 10px 35px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    outline: none;
+}
+
+.search-bar:focus {
+    border-color: #0d6efd;
+}
+
+/* ===============================
+   MESSAGE TABS
+================================= */
+
+.message-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    border: none;
+    background: #f2f2f2;
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.tab-btn.active {
+    background: #e9ecef;
+    font-weight: 500;
+}
+
+/* ===============================
+   MESSAGE LIST
+================================= */
+
+.message-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* ===============================
+   MESSAGE CARD
+================================= */
+
+.message-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 18px 20px;
+    transition: all 0.2s;
+}
+
+.message-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* header */
+
+.message-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.message-header h3 {
+    font-size: 18px;
+    margin: 0;
+}
+
+/* subject */
+
+.message-subject {
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #444;
+}
+
+/* meta */
+
+.message-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.message-meta i {
+    margin-right: 5px;
+}
+
+/* content */
+
+.message-content {
+    font-size: 14px;
+    color: #333;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ===============================
+   STATUS BADGE
+================================= */
+
+.status {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 15px;
+    font-weight: 500;
+}
+
+.status.pending {
+    background: #fff3e0;
+    color: #ff6a00;
+}
+
+.status.replied {
+    background: #e8f5e9;
+    color: #28a745;
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+
+    .message-meta {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .stat-box__content {
+        font-size: 22px;
+    }
+
+}
+
+/* Modal */
+.message-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    width: 500px;
+}
+
+.close-btn {
+    float: right;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.modal-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.message-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    width: 500px;
+}
+
+#markReplied {
+    border: none;
+    width: 48%;
+}
+
+#deleteMessage {
+    border: none;
+    width: 48%;
+    background: red;
+    color: #fff;
+}
+
+/* End Modal */

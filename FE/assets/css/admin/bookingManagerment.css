@@ -1,0 +1,106 @@
+#stat {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+#stat .stat-box {
+    background: #fff;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.row-5 {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.col5 {
+    width: 20%;
+    padding: 0 10px;
+}
+
+.stat-box__title {
+    font-weight: 550;
+    font-size: 25px;
+}
+
+.stat-box__content {
+    font-size: 20px;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+}
+
+.search .search-box {
+    width: 100%;
+}
+
+.search .search-box .search-bar {
+    width: 95%;
+    outline: none;
+}
+
+.status-filter {
+    margin-left: 10px;
+    padding: 12px;
+    flex: 1;
+    border: none;
+    background: #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    outline: none;
+}
+
+/* Status */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.status-confirmed {
+    background: #198754;
+    color: #fff;
+}
+
+.status-pending {
+    background: #ffc107;
+    color: #000;
+}
+
+.status-completed {
+    background: #0d6efd;
+    color: #fff;
+}
+
+.status-cancelled {
+    background: #dc3545;
+    color: #fff;
+}
+
+/* End  Status */
+
+.type-filter {
+    margin-left: 10px;
+    padding: 12px;
+    flex: 1;
+    border: none;
+    background: #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+    outline: none;
+}
+
+.vip-badge {
+    color: gold;
+}
+
+.money {
+    color: rgb(246, 176, 46);
+    font-weight: 600;
+}

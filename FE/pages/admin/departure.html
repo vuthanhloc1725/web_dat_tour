@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý lịch khởi hành - Admin</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../../assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../../assets/css/client/reset.css">
+
+    <link rel="stylesheet" href="../../assets/css/admin/baseAdmin.css">
+    <link rel="stylesheet" href="../../assets/css/admin/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/admin/headerAdmin.css">
+    <link rel="stylesheet" href="../../assets/css/admin/departure.css">
+</head>
+
+<body class="departureManagement">
+    <header id="headerAdmin"></header>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xl-2">
+                <div id="dashboard"></div>
+            </div>
+
+            <div class="col-xl-10">
+                <div class="main-content">
+
+                    <div class="box-head">
+                        <div class="box-head__content">
+                            <h1 class="box-head__title">Quản lý chuyến đi</h1>
+                            <p class="box-head__desc">Quản lý danh sách ngày khởi hành theo từng tour</p>
+                        </div>
+                        <button class="btn-add-departure d-none">
+                            <i class="fa-solid fa-plus"></i> Thêm lịch khởi hành
+                        </button>
+                    </div>
+
+                    <div class="search-wrapper">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input class="search-bar" type="text" placeholder="Tìm tên tour để xem lịch khởi hành..."
+                                id="searchTourInput" autocomplete="off">
+                        </div>
+                        <div id="search-results" class="search-results-dropdown"></div>
+                    </div>
+
+                    <div id="selected-tour-info" class="selected-tour-card d-none">
+                        <div class="tour-info-content">
+                            <span class="vip-badge-result d-none"><i class="fa-solid fa-crown"></i> VIP</span>
+                            <h3 id="display-tour-name">Tên Tour</h3>
+                            <span id="display-tour-dest"><i class="fa-solid fa-location-dot"></i> Địa điểm</span>
+                        </div>
+                        <button class="btn-clear-selection"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+
+                    <div class="row" id="departure-list">
+                        <div class="empty-state">
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <p>Vui lòng chọn một tour để hiển thị các ngày khởi hành.</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <ul class="pagination justify-content-center" id="pagination"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="addModal" class="modalDialog d-none">
+        <div class="modal__content">
+            <i class="fa-solid fa-xmark closeIcon" id="closeAddModal"></i>
+            <div class="modal__header">
+                <h4 class="modal__title">Thêm lịch khởi hành mới</h4>
+            </div>
+            <div class="modal__body">
+                <form action="" id="createForm">
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label>Ngày khởi hành *</label>
+                            <input type="date" class="form-control" name="startDate" required>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Hướng dẫn viên</label>
+                            <input type="text" class="form-control guideName" placeholder="Nhập tên hướng dẫn viên">
+                            <input type="hidden" name="guideId" id="guideIdHidden">
+                            <div id="guide-search-results" class="search-results-dropdown"></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal__footer">
+                <div class="action">
+                    <button class="cancelBtn">Hủy</button>
+                    <button class="saveBtn" type="submit" form="createForm">Thêm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="updateModal" class="modalUpdateDialog d-none">
+        <div class="modal__content">
+            <i class="fa-solid fa-xmark closeUpdateIcon" id="closeUpdateModal"></i>
+            <div class="modal__header">
+                <h4 class="modal__title">Cập nhật lịch khởi hành</h4>
+            </div>
+            <div class="modal__body">
+                <form action="" id="updateForm">
+                    <div class="row">
+                        <div class="form-group col-md-6">
+                            <label>Ngày khởi hành *</label>
+                            <input type="date" class="form-control" name="startDate">
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Số lượng chỗ còn lại</label>
+                            <input type="text" class="form-control" name="availableSlots">
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Hướng dẫn viên</label>
+                            <input type="text" class="form-control guideNameUpdate"
+                                placeholder="Nhập tên hướng dẫn viên">
+                            <input type="hidden" name="guideId" id="guideIdHiddenUpdate">
+                            <div id="guide-search-results-update" class="search-results-dropdown"></div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal__footer">
+                <div class="action">
+                    <button class="cancelUpdateBtn">Hủy</button>
+                    <button class="saveUpdateBtn" type="submit" form="updateForm">Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../../assets/bootstrap/jquery.slim.min.js"></script>
+    <script src="../../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { loadAdminLayout } from "../../component/js/layoutAdmin.js";
+        import { setActive } from "../../component/js/active.js";
+        import { initAuthAdmin } from "../../assets/js/auth/admin/headerAdmin.js";
+
+
+        (async () => {
+            await loadAdminLayout();
+            initAuthAdmin();
+            setActive();
+        })();
+
+        import "../../assets/js/admin/departure/departure.js";
+    </script>
+</body>
+
+</html>

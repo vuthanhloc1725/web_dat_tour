@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="../../assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../../assets/css/client/reset.css">
+
+    <link rel="stylesheet" href="../../assets/css/admin/baseAdmin.css">
+    <link rel="stylesheet" href="../../assets/css/admin/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/admin/headerAdmin.css">
+    <link rel="stylesheet" href="../../assets/css/guide/myTours.css">
+</head>
+
+<body class="myTours">
+    <div id="headerGuide"></div>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xl-2">
+                <div id="dashboardGuide"></div>
+            </div>
+
+            <div class="col-xl-10">
+                <div class="main-content">
+                    <div class="myToursPage">
+
+                        <h2>Tours sắp tới</h2>
+
+                        <div id="toursGrid" class="tours-grid"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="customersModal" tabindex="-1" aria-labelledby="customersModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="customersModalLabel">Danh sách khách</h5>
+                    <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close">X</button>
+                </div>
+                <div class="modal-body">
+                    <div id="customersListContainer"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">
+                        Đóng
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module">
+        import { loadGuideLayout } from "../../component/js/layoutGuide.js";
+        import { setActive } from "../../component/js/active.js"
+        import "../../assets/js/guide/myTours.js"
+        import { initAuthGuide } from "../../assets/js/auth/guide/headerGuide.js"
+        await loadGuideLayout();
+        setActive();
+        initAuthGuide();
+    </script>
+    <script src="../../assets/bootstrap/jquery.slim.min.js"></script>
+    <script src="../../assets/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

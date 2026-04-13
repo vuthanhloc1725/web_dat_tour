@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Profile User</title>
+    <link rel="stylesheet" href="../../assets/css/client/profile.css">
+</head>
+
+<body>
+
+    <div class="profile-container">
+
+        <div class="profile-card">
+
+            <div class="profile-avatar">
+                <img id="avatar" src="" alt="avatar">
+            </div>
+
+            <div class="profile-info">
+
+                <h2 id="fullName"></h2>
+
+                <p><strong>Username:</strong> <span id="username"></span></p>
+                <p><strong>Email:</strong> <span id="email"></span></p>
+                <p><strong>Phone:</strong> <span id="phone"></span></p>
+                <p><strong>Address:</strong> <span id="address"></span></p>
+
+                <button id="editBtn" class="edit-btn">Sửa hồ sơ</button>
+
+            </div>
+
+            <!-- form edit -->
+            <form id="editForm" class="edit-form" style="display:none">
+
+                <input type="text" id="editName" placeholder="Họ và tên" name="fullName">
+                <input type="text" id="editEmail" placeholder="Email" name="email">
+                <input type="text" id="editPhone" placeholder="Số điện thoại" name="phone">
+                <input type="text" id="editAddress" placeholder="Địa chỉ" name="address">
+                <input type="file" id="editAvatar" placeholder="Avatar" name="avatar">
+                <!-- luu anh thi phai co backend that -->
+
+                <button type="submit" id="saveBtn">Lưu</button>
+                <button id="deleteBtn">Xóa</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="../../assets/js/client/profile.js"></script>
+
+</body>
+
+</html>

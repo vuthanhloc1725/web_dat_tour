@@ -1,0 +1,273 @@
+/* Header */
+#header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: #fff;
+}
+
+.header {
+    border-bottom: #ddd solid 1px;
+}
+
+.header .wrapper-header {
+    display: flex;
+    justify-content: space-between;
+    height: 100px;
+    align-items: center;
+}
+
+.header .logo-page a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.header .logo-page p {
+    margin-bottom: 0;
+    margin-left: 12px;
+    font-size: 20px;
+    color: #000;
+}
+
+.header .logo-page img {
+    width: 70px;
+    height: 70px;
+    border-radius: 40px;
+}
+
+.header .list-item {
+    display: flex;
+    align-items: center;
+}
+
+.header .list-item ul {
+    display: flex;
+    margin-bottom: 0;
+}
+
+.header .list-item a.active {
+    color: #0473E5;
+}
+
+.header .list-item ul li {
+    list-style-type: none;
+    margin-right: 15px;
+}
+
+.header .list-item ul li a {
+    text-decoration: none;
+    color: black;
+}
+
+.header .auth {
+    background: #7AA4FC;
+    padding: 10px;
+    border-radius: 12px;
+    color: #fff;
+}
+
+.header .auth a {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* End Header */
+/* Button */
+.btn {
+    background: black;
+    color: #fff;
+    border-radius: 13px;
+}
+
+.btn:hover {
+    border-color: black;
+    color: black;
+    background: #fff;
+}
+
+.btn-two {
+    color: #fff;
+    background: #0473E5;
+}
+
+.btn-two:hover {
+    border-color: #0473E5;
+    color: #0473E5;
+    background: #fff;
+}
+
+/* End Button */
+
+/* Tour */
+.tour {
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+    border-radius: 8px;
+}
+
+.tour__image img {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    aspect-ratio: 4/3;
+}
+
+.image {
+    position: relative;
+}
+
+.image .vip-badge {
+    position: absolute;
+    top: 5px;
+    left: 10px;
+    background: rgb(225, 225, 58);
+    padding: 2% 10px;
+    color: #fff;
+    border-radius: 8px;
+}
+
+.tour__content {
+    padding: 15px;
+}
+
+.tour__title {
+    font-size: 20px;
+    color: #0473E5;
+    height: 50px;
+}
+
+.tour__title a {
+    text-decoration: none;
+}
+
+.tour__destination {
+    margin-bottom: 5px;
+    color: #555555;
+}
+
+.tour__desc {
+    font-size: 14px;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    /* Không xuống dòng */
+    overflow: hidden;
+    /* Ẩn phần vượt */
+    text-overflow: ellipsis;
+    /* Hiện ... */
+}
+
+.tour__destination span {
+    margin-left: 4px;
+}
+
+.tour__timeQuantity {
+    display: flex;
+    color: #555555;
+}
+
+.tour__timeQuantity .tour__time {
+    margin-right: 15px;
+}
+
+.tour__priceBook {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tour__price {
+    font-size: 20px;
+    color: #FFAD6A;
+    font-weight: 600;
+}
+
+/* End Tour */
+
+/* Footer */
+.footer {
+    padding: 20px;
+    background: #101828;
+}
+
+.footer .logo-page {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.footer .logo-page p {
+    margin-bottom: 0;
+    margin-left: 12px;
+    color: #fff;
+}
+
+.footer .logo-page img {
+    width: 70px;
+    height: 70px;
+    border-radius: 40px;
+}
+
+.footer .desc {
+    color: #99A1AF;
+}
+
+.footer .fast {
+    color: #fff;
+    font-weight: 600;
+}
+
+.footer .fast-link-list {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.footer .fast-link-list a {
+    color: #99A1AF;
+    text-decoration: none;
+}
+
+.footer .fast-link-list a:hover {
+    color: #fff;
+}
+
+.footer .connect {
+    color: #99A1AF;
+}
+
+.footer hr {
+    border: none;
+    border-top: 1px solid #99A1AF;
+    margin: 40px 0 20px;
+}
+
+.footer .last {
+    color: #99A1AF;
+    text-align: center;
+}
+
+.footer .last p {
+    padding: 20px;
+    margin: 0;
+}
+
+/* End Footer */
+/* Log Out */
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+#usernameDisplay {
+    font-weight: 500;
+}
+
+/* End Log Out */

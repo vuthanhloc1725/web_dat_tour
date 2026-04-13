@@ -1,0 +1,241 @@
+.guide-table {
+    margin-top: 20px;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.guide-avatar img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.contact {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact .email {
+    font-weight: 600;
+    color: #333;
+}
+
+.contact .phone {
+    font-size: 13px;
+    color: #777;
+}
+
+.tour-count {
+    font-weight: 600;
+    color: #0d6efd;
+}
+
+.action-btn {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-view {
+    color: #0d6efd;
+    cursor: pointer;
+}
+
+.btn-view:hover {
+    opacity: 0.7;
+}
+
+.btn-delete {
+    color: red;
+    cursor: pointer;
+}
+
+.btn-delete:hover {
+    opacity: 0.7;
+}
+
+/* overlay */
+.profile-container {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+/* card */
+.profile-card {
+    background: #fff;
+    border-radius: 12px;
+    width: 400px;
+    max-width: 90%;
+    padding: 20px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.2s ease;
+}
+
+/* avatar */
+.profile-avatar {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.profile-avatar img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* info */
+.profile-info h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.profile-info p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+/* animation */
+@keyframes fadeIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+
+/* Modal Add */
+#addGuideModal.modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 9999;
+    backdrop-filter: blur(0.5px);
+}
+
+#addGuideModal .guide-modal {
+    width: 520px;
+    max-width: 95%;
+    background: #fff;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+#addGuideModal h3 {
+    margin-bottom: 12px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #222;
+}
+
+/* form row chung */
+#addGuideModal .form-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+#addGuideModal .form-row label {
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+#addGuideModal .form-row input {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    background: #fff;
+    transition: box-shadow .12s ease, border-color .12s ease;
+}
+
+#addGuideModal .form-row input:focus {
+    box-shadow: 0 6px 18px rgba(13, 110, 253, 0.06);
+    border-color: rgba(13, 110, 253, 0.35);
+}
+
+/* password & confirm password */
+#addGuideModal .form-row.password-group {
+    display: flex;
+    gap: 10px;
+}
+
+#addGuideModal .form-row.password-group input {
+    flex: 1;
+}
+
+/* actions */
+#addGuideModal .modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
+#addGuideModal .btn {
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+}
+
+#addGuideModal .btn-primary {
+    background: #0d6efd;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(13, 110, 253, 0.12);
+}
+
+#addGuideModal .btn-secondary {
+    background: #f5f5f5;
+    color: #333;
+    border: 1px solid #e6e6e6;
+}
+
+/* thông báo lỗi password mismatch */
+#addGuideModal .text-error {
+    font-size: 12px;
+    color: #dc3545;
+    margin-top: 4px;
+}
+
+/* responsive nhỏ */
+@media (max-width: 600px) {
+    #addGuideModal .form-row.password-group {
+        flex-direction: column;
+    }
+}
+
+.add-account {
+    background: #0d6efd;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    box-shadow: 0 6px 14px rgba(13, 110, 253, 0.08);
+}

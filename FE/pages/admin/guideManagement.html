@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../../assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../../assets/css/client/reset.css">
+
+    <link rel="stylesheet" href="../../assets/css/admin/baseAdmin.css   ">
+    <link rel="stylesheet" href="../../assets/css/admin/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/admin/headerAdmin.css">
+    <link rel="stylesheet" href="../../assets/css/admin/guideManagement.css">
+
+</head>
+
+<body class="guideManagement">
+    <header id="headerAdmin"></header>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xl-2">
+                <div id="dashboard"></div>
+            </div>
+            <div class="col-xl-10">
+                <div class="main-content">
+                    <div class="box-head">
+                        <div class="box-head__content">
+                            <h1 class="box-head__title">Quản lý hướng dẫn viên</h1>
+                            <p class="box-head__desc">Quản lý thông tin hướng dẫn viên</p>
+                        </div>
+                        <button class="add-account">
+                            <i class="fa-solid fa-plus"></i>Thêm hướng dẫn viên
+                        </button>
+                    </div>
+
+                    <div class="search">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input class="search-bar" type="text" placeholder="Tìm kiếm hướng dẫn viên...">
+                        </div>
+                    </div>
+
+                    <!-- TABLE -->
+                    <div class="guide-table">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Avatar</th>
+                                    <th>Tên hướng dẫn viên</th>
+                                    <th>Liên hệ</th>
+                                    <th>Số tour đã dẫn</th>
+                                    <th>Địa chỉ</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="guide-list">
+                            </tbody>
+
+                        </table>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <ul class="pagination justify-content-center" id="pagination"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="profile-container">
+
+        <div class="profile-card">
+
+            <div class="profile-avatar">
+                <img id="avatar" src="" alt="avatar">
+            </div>
+
+            <div class="profile-info">
+
+                <h2 id="fullName"></h2>
+
+                <p><strong>Username:</strong> <span id="username"></span></p>
+                <p><strong>Email:</strong> <span id="email"></span></p>
+                <p><strong>Phone:</strong> <span id="phone"></span></p>
+                <p><strong>Address:</strong> <span id="address"></span></p>
+
+                <!-- <button id="deleteBtn" class="delete-btn">Xóa hồ sơ</button> -->
+
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <div id="addGuideModal" class="modal-overlay d-none">
+        <div class="guide-modal">
+            <h3 id="addModalTitle">Thêm hướng dẫn viên</h3>
+
+            <form id="addGuideForm">
+                <div class="form-row">
+                    <label>Username *</label>
+                    <input id="addFormUsername" name="username" required>
+                </div>
+
+                <div class="form-row">
+                    <label>Họ và tên *</label>
+                    <input id="addFormFullName" name="fullName" required>
+                </div>
+
+                <div class="form-row">
+                    <label>Email</label>
+                    <input id="addFormEmail" name="email">
+                </div>
+
+                <div class="form-row">
+                    <label>Số điện thoại *</label>
+                    <input id="addFormPhone" name="phone" required>
+                </div>
+
+                <div class="form-row">
+                    <label>Địa chỉ</label>
+                    <input id="addFormAddress" name="address">
+                </div>
+
+                <div class="form-row">
+                    <label>Mật khẩu *</label>
+                    <input id="addFormPassword" type="password" name="password" required>
+                </div>
+
+                <div class="form-row">
+                    <label>Xác nhận mật khẩu *</label>
+                    <input id="addFormConfirmPassword" type="password" name="confirmPassword" required>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="addCancelBtn" class="btn btn-secondary">Huỷ</button>
+                    <button type="submit" id="addSaveBtn" class="btn btn-primary">Thêm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../../assets/bootstrap/jquery.slim.min.js"></script>
+    <script src="../../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { loadAdminLayout } from "../../component/js/layoutAdmin.js";
+        import { setActive } from "../../component/js/active.js";
+
+        import { initAuthAdmin } from "../../assets/js/auth/admin/headerAdmin.js"
+        await loadAdminLayout();
+        initAuthAdmin();
+        setActive();
+
+        import "../../assets/js/admin/users/guideManagement.js"
+    </script>
+
+
+</body>
+
+</html>

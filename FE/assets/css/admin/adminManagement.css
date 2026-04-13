@@ -1,0 +1,485 @@
+/* file: assets/css/admin/adminManagement.css */
+
+/* ---------- Layout chính ---------- */
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: #f4f6f8;
+    color: #222;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.main-content {
+    padding: 18px;
+}
+
+/* ---------- Box head ---------- */
+.box-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.box-head__content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.box-head__title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.box-head__desc {
+    margin: 0;
+    color: #666;
+    font-size: 13px;
+}
+
+/* nút thêm */
+.add-account {
+    background: #0d6efd;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    box-shadow: 0 6px 14px rgba(13, 110, 253, 0.08);
+}
+
+/* ---------- Search ---------- */
+.search {
+    margin-bottom: 12px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #e3e3e3;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02);
+}
+
+.search-box i {
+    color: #666;
+    font-size: 14px;
+}
+
+.search-bar {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+    background: transparent;
+}
+
+/* ---------- Table wrapper / table ---------- */
+.table-wrapper {
+    background: #fff;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #e8e8e8;
+    box-shadow: 0 6px 12px rgba(20, 20, 20, 0.02);
+}
+
+.table-admin {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 14px;
+}
+
+.table-admin thead th {
+    text-align: left;
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+    font-weight: 600;
+    color: #333;
+}
+
+.table-admin tbody td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #f4f4f4;
+    vertical-align: middle;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.table-admin tbody tr:hover {
+    background: #fafafa;
+}
+
+/* Avatar trong ô username */
+.table-admin .cell-username {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.table-admin img.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 8px;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.admin-avatar img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Actions */
+.btn-action {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    margin-right: 6px;
+    font-size: 16px;
+    padding: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .08s ease;
+}
+
+.btn-action:hover {
+    transform: translateY(-1px);
+}
+
+.btn-edit {
+    color: #0d6efd;
+}
+
+.btn-delete {
+    color: #dc3545;
+}
+
+/* responsive: tách cột username */
+.table-admin td:nth-child(2) {
+    width: 28%;
+}
+
+.table-admin td:nth-child(3) {
+    width: 22%;
+}
+
+.table-admin td:nth-child(4) {
+    width: 20%;
+}
+
+.table-admin td:nth-child(5) {
+    width: 14%;
+}
+
+.table-admin td:nth-child(6) {
+    width: 16%;
+}
+
+/* ---------- Modal (scoped to #adminModal) ---------- */
+
+/* overlay - ẩn mặc định, JS bật "flex" khi cần */
+#adminModal.modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 9999;
+    -webkit-backdrop-filter: blur(0.5px);
+    backdrop-filter: blur(0.5px);
+}
+
+/* hộp nội bộ modal - dùng selector scoped + !important để tránh xung đột */
+#adminModal .admin-modal {
+    width: 520px;
+    max-width: 95%;
+    background: #ffffff !important;
+    padding: 22px !important;
+    border-radius: 10px !important;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25) !important;
+    position: relative !important;
+    z-index: 10000 !important;
+    max-height: 85vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* tiêu đề modal */
+#adminModal .admin-modal h3 {
+    margin: 0 0 12px 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #222;
+}
+
+/* form row */
+#adminModal .admin-modal .form-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+#adminModal .admin-modal .form-row label {
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+#adminModal .admin-modal .form-row input {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    outline: none;
+    font-size: 14px;
+    background: #fff;
+    transition: box-shadow .12s ease, border-color .12s ease;
+}
+
+#adminModal .admin-modal .form-row input:focus {
+    box-shadow: 0 6px 18px rgba(13, 110, 253, 0.06);
+    border-color: rgba(13, 110, 253, 0.35);
+}
+
+/* actions */
+#adminModal .admin-modal .modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.btn {
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background: #0d6efd;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(13, 110, 253, 0.12);
+}
+
+.btn-secondary {
+    background: #f5f5f5;
+    color: #333;
+    border: 1px solid #e6e6e6;
+}
+
+/* ---------- Tiny utilities ---------- */
+.text-muted {
+    color: #6c757d;
+    font-size: 13px;
+}
+
+.small {
+    font-size: 12px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+    .table-admin td:nth-child(2) {
+        width: 30%;
+    }
+
+    .table-admin td:nth-child(3) {
+        width: 24%;
+    }
+
+    #adminModal .admin-modal {
+        width: 90%;
+        padding: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .box-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .search-box {
+        max-width: 100%;
+    }
+
+    .table-admin thead {
+        display: none;
+    }
+
+    .table-admin,
+    .table-admin tbody,
+    .table-admin tr,
+    .table-admin td {
+        display: block;
+        width: 100%;
+    }
+
+    .table-admin tr {
+        margin-bottom: 12px;
+        background: #fff;
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    .table-admin td {
+        padding: 6px 10px;
+        border-bottom: none;
+    }
+
+    .table-admin td::before {
+        content: attr(data-label);
+        display: block;
+        font-weight: 600;
+        color: #666;
+        margin-bottom: 6px;
+    }
+}
+
+/* modal avatar */
+#adminModal .modal-avatar,
+#adminModal #viewAvatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid #eee;
+    display: block;
+}
+
+
+
+
+
+
+
+
+/* ---------- Add Admin Modal riêng (password fields + confirm) ---------- */
+#addAdminModal.modal-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 9999;
+    backdrop-filter: blur(0.5px);
+}
+
+#addAdminModal .admin-modal {
+    width: 520px;
+    max-width: 95%;
+    background: #fff;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+#addAdminModal h3 {
+    margin-bottom: 12px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #222;
+}
+
+/* form row chung */
+#addAdminModal .form-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+#addAdminModal .form-row label {
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+#addAdminModal .form-row input {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    background: #fff;
+    transition: box-shadow .12s ease, border-color .12s ease;
+}
+
+#addAdminModal .form-row input:focus {
+    box-shadow: 0 6px 18px rgba(13, 110, 253, 0.06);
+    border-color: rgba(13, 110, 253, 0.35);
+}
+
+/* password & confirm password */
+#addAdminModal .form-row.password-group {
+    display: flex;
+    gap: 10px;
+}
+
+#addAdminModal .form-row.password-group input {
+    flex: 1;
+}
+
+/* actions */
+#addAdminModal .modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
+#addAdminModal .btn {
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+}
+
+#addAdminModal .btn-primary {
+    background: #0d6efd;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(13, 110, 253, 0.12);
+}
+
+#addAdminModal .btn-secondary {
+    background: #f5f5f5;
+    color: #333;
+    border: 1px solid #e6e6e6;
+}
+
+/* thông báo lỗi password mismatch */
+#addAdminModal .text-error {
+    font-size: 12px;
+    color: #dc3545;
+    margin-top: 4px;
+}
+
+/* responsive nhỏ */
+@media (max-width: 600px) {
+    #addAdminModal .form-row.password-group {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,257 @@
+/* Container chính */
+.main-content {
+    padding: 20px;
+    background-color: #f4f7f6;
+    min-height: 100vh;
+}
+
+/* Thanh tìm kiếm và Dropdown kết quả */
+.search-wrapper {
+    position: relative;
+    margin-bottom: 25px;
+    max-width: 600px;
+}
+
+.search-results-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    max-height: 300px;
+    overflow-y: auto;
+    display: none;
+}
+
+.search-item {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.search-item:hover {
+    background-color: #f0f7ff;
+}
+
+.search-item strong {
+    display: block;
+    color: #333;
+}
+
+.search-item small {
+    color: #777;
+}
+
+/* Card thông tin Tour đã chọn */
+.selected-tour-card {
+    background: #fff;
+    border-left: 5px solid #3498db;
+    padding: 15px 20px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.tour-info-content h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #2c3e50;
+}
+
+/* Card Ngày khởi hành */
+.departure-item {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+    border: 1px solid #eee;
+}
+
+.departure-item:hover {
+    transform: translateY(-5px);
+    border-color: #3498db;
+}
+
+.dep-date {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.dep-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.dep-duration {
+    font-size: 14px;
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.status-open {
+    background: #e6fffa;
+    color: #2d6a4f;
+}
+
+.status-close {
+    background: #fff5f5;
+    color: #c53030;
+}
+
+.action {
+    margin-top: 8px;
+}
+
+.deleteBtn {
+    background: red;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+    margin-right: 5px;
+}
+
+.updateBtn {
+    background: #777;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+
+/* Trạng thái trống */
+.empty-state {
+    text-align: center;
+    padding: 100px 0;
+    color: #aaa;
+    width: 100%;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    opacity: 0.3;
+}
+
+/* Nút bấm */
+.btn-add-departure {
+    background: #2ecc71;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* Add Modal */
+.modalDialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.modal__content {
+    position: relative;
+    max-width: 800px;
+    width: 90%;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.closeIcon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 11;
+}
+
+.closeUpdateIcon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 25px;
+    cursor: pointer;
+    z-index: 11;
+}
+
+.modalUpdateDialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.cancelBtn {
+    border: none;
+    padding: 5px 100px;
+}
+
+.saveBtn {
+    border: none;
+    padding: 5px 100px;
+    background: #0d6efd;
+    color: #fff;
+}
+
+.cancelUpdateBtn {
+    border: none;
+    padding: 5px 100px;
+}
+
+.saveUpdateBtn {
+    border: none;
+    padding: 5px 100px;
+    background: #0d6efd;
+    color: #fff;
+}
+
+.vip-badge,
+.vip-badge-result {
+    color: gold;
+}
+
+#display-tour-dest {
+    color: #0d6efd;
+}
+
+small.dest-search {
+    color: #0d6efd;
+}

@@ -1,0 +1,62 @@
+.main-content {
+    background: #F9FAFB;
+    margin-left: -15px;
+    margin-right: -15px;
+    padding: 20px;
+}
+
+.box-head {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    align-items: center;
+}
+
+.box-head .box-head__content .box-head__title {
+    margin-bottom: 10px;
+}
+
+.box-head .add-tour {
+    background: #000;
+    color: #fff;
+    height: 40px;
+    border-radius: 8px;
+}
+
+.box-head .add-tour i {
+    margin-right: 10px;
+}
+
+.search-box {
+    background: #ddd;
+    padding: 5px;
+    border-radius: 8px;
+}
+
+.search-box .search-bar {
+    border: none;
+    background: #ddd;
+    height: 40px;
+    width: 95%;
+    outline: none;
+}
+
+/* Log Out */
+.user-menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+#usernameDisplay {
+    font-weight: 500;
+}
+
+/* End Log Out */

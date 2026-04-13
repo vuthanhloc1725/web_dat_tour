@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../../assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../../assets/css/client/reset.css">
+    <link rel="stylesheet" href="../../assets/css/client/base.css">
+    <link rel="stylesheet" href="../../assets/css/client/contact.css">
+</head>
+
+<body class="contact">
+    <!-- Header -->
+    <header id="header"></header>
+    <!-- End Header -->
+    <!-- Section One -->
+    <div class="section-one">
+        <div class="container">
+            <div class="wrapper-one">
+                <h1 class="inner-title">Liên hệ với chúng tôi</h1>
+                <p class="inner-desc">Chúng tôi luôn sẵn sàng hỗ trợ bạn bất cứ lúc nào</p>
+            </div>
+        </div>
+    </div>
+    <!-- End Section One -->
+    <!-- Section Two -->
+    <div class="section-two">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-3">
+                    <div class="box">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <p class="box-title">Địa chỉ</p>
+                        <p class="box-content">96A Đ. Trần Phú, P. Mộ Lao, Hà Đông, Hà Nội</p>
+                    </div>
+                </div>
+                <div class="col-xl-3">
+                    <div class="box">
+                        <i class="fa-solid fa-phone"></i>
+                        <p class="box-title">Điện thoại</p>
+                        <p class="box-content">+84 (028) 1234 5678</p>
+                    </div>
+                </div>
+                <div class="col-xl-3">
+                    <div class="box">
+                        <i class="fa-regular fa-envelope"></i>
+                        <p class="box-title">Email</p>
+                        <p class="box-content">info@wanderworld.com</p>
+                    </div>
+                </div>
+                <div class="col-xl-3">
+                    <div class="box">
+                        <i class="fa-regular fa-clock"></i>
+                        <p class="box-title">Giờ làm việc</p>
+                        <p class="box-content">T2 - T6: 8:00 - 18:00, T7: 9:00 - 17:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Section Two -->
+    <!-- Section Three -->
+    <div class="section-three">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-6">
+                    <form action="" id="message-form">
+                        <p class="form-title">Gửi tin nhắn cho chúng tôi</p>
+                        <div class="form-group">
+                            <label for="name">Họ và tên *</label>
+                            <input type="text" class="form-control" name="fullName" placeholder="Nguyễn Văn A">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="text" class="form-control" name="email" placeholder="email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="sdt">Số điện thoại *</label>
+                            <input type="text" class="form-control" name="sdt" placeholder="+84 912 345 678">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Chủ đề *</label>
+                            <input type="text" class="form-control" name="subject" placeholder="Tôi muốn hỏi về...">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Tin nhắn *</label>
+                            <textarea class="form-control" name="message" placeholder="Nội dung tin nhắn của bạn..."
+                                rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Gửi tin nhắn</button>
+                    </form>
+                </div>
+                <div class="col-xl-6">
+                    <div class="box-left">
+                        <iframe
+                            src="https://www.google.com/maps?q=96A+Tran+Phu,+Mo+Lao,+Ha+Dong,+Ha+Noi,+Viet+Nam&z=17&output=embed"
+                            width="600" height="325" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                        <div class="why-us">
+                            <p class="whyus-title">Tại sao chọn chúng tôi?</p>
+                            <i class="fa-solid fa-check"></i>
+                            <span>Đội ngũ tư vấn chuyên nghiệp với hơn 8 năm kinh nghiệm</span>
+                            <br>
+                            <i class="fa-solid fa-check"></i>
+                            <span>Giá cả cạnh tranh và nhiều ưu đãi hấp dẫn</span>
+                            <br>
+                            <i class="fa-solid fa-check"></i>
+                            <span>Hỗ trợ khách hàng 24/7 trong suốt chuyến đi</span>
+                            <br>
+                            <i class="fa-solid fa-check"></i>
+                            <span>Chính sách hoàn tiền linh hoạt</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Section Three -->
+    <!-- Footer -->
+    <footer id="footer"></footer>
+    <!-- End Footer -->
+    <script src="../../assets/bootstrap/jquery.slim.min.js"></script>
+    <script src="../../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { loadLayout } from "../../component/js/loadPageUser.js";
+        import { setActive } from "../../component/js/active.js";
+        import { initAuth } from "../../assets/js/auth/client/header.js";
+        await loadLayout();
+        setActive();
+        initAuth();
+
+        import "../../assets/js/client/contact.js";
+    </script>
+</body>
+
+</html>

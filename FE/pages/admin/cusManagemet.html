@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../../assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../../assets/css/client/reset.css">
+
+    <link rel="stylesheet" href="../../assets/css/admin/baseAdmin.css">
+    <link rel="stylesheet" href="../../assets/css/admin/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/admin/headerAdmin.css">
+    <link rel="stylesheet" href="../../assets/css/admin/cusManagement.css">
+
+
+
+</head>
+
+<body class="cusManagemet">
+    <header id="headerAdmin"></header>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xl-2">
+                <div id="dashboard"></div>
+            </div>
+            <div class="col-xl-10">
+                <div class="main-content">
+                    <div class="box-head"> <!-- về sau tách a component riêng và truyền tham số vào  -->
+                        <div class="box-head__content">
+                            <h1 class="box-head__title">Quản lý khách hàng</h1>
+                            <p class="box-head__desc">Quản lý thông tin khách hàng</p>
+                        </div>
+                        <!-- <button class="add-account"> <i class="fa-solid fa-plus"></i>Thêm tài khoản</button> -->
+                    </div>
+                    <div class="search">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input class="search-bar" type="text" placeholder="Tìm kiếm khách hàng...">
+                        </div>
+                    </div>
+                    <table class="table table-bordered table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Avatar</th>
+                                <th>Khách hàng</th>
+                                <th>Liên hệ</th>
+                                <th>Số đơn đặt</th>
+                                <th>Tổng chi tiêu</th>
+                                <th>Ngày tham gia</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="user-table"></tbody>
+                    </table>
+                    <div class="row">
+                        <div class="col-12">
+                            <ul class="pagination justify-content-center" id="pagination"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="profile-container">
+
+        <div class="profile-card">
+
+            <div class="profile-avatar">
+                <img id="avatar" src="" alt="avatar">
+            </div>
+
+            <div class="profile-info">
+
+                <h2 id="fullName"></h2>
+
+                <p><strong>Username:</strong> <span id="username"></span></p>
+                <p><strong>Email:</strong> <span id="email"></span></p>
+                <p><strong>Phone:</strong> <span id="phone"></span></p>
+                <p><strong>Address:</strong> <span id="address"></span></p>
+
+                <button id="deleteBtn" class="delete-btn" data-id="">Xóa hồ sơ</button>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="../../assets/bootstrap/jquery.slim.min.js"></script>
+    <script src="../../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { loadAdminLayout } from "../../component/js/layoutAdmin.js";
+        import { setActive } from "../../component/js/active.js";
+
+        import { initAuthAdmin } from "../../assets/js/auth/admin/headerAdmin.js"
+        await loadAdminLayout();
+        initAuthAdmin();
+        setActive();
+
+        import "../../assets/js/admin/users/userManagement.js"
+    </script>
+
+</body>
+
+</html>

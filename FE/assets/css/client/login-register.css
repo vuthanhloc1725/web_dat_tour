@@ -1,0 +1,126 @@
+body {
+    background: #F7F7FC;
+}
+
+p {
+    margin: 0;
+}
+
+.wrapper {
+    padding: 50px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.wrapper .head {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.wrapper .head .back {
+    text-align: left;
+}
+
+.wrapper .head a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    text-decoration: none;
+    font-size: 14px;
+    color: #9CA3AF;
+    text-align: left;
+}
+
+
+.wrapper .head .welcome__content {
+    font-size: 20px;
+}
+
+.wrapper .login-box {
+    background: #fff;
+    padding: 30px;
+    width: 500px;
+    height: 450px;
+    border-radius: 12px;
+}
+
+.wrapper .login-box .box-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 30px;
+}
+
+.wrapper .login-box label {
+    font-weight: 600;
+}
+
+.wrapper .login-box input {
+    background: #F6F5F5;
+    border: none;
+    height: 50px;
+}
+
+.wrapper .login-box .box-bottom {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.wrapper .login-box .box-bottom .btn {
+    width: 200px;
+}
+
+.wrapper .login-box .box-bottom p {
+    color: #8F8F8F;
+    margin-top: 20px;
+}
+
+.wrapper .login-box .box-bottom a {
+    text-decoration: none;
+}
+
+/* Register */
+.wrapper .register-box {
+    background: #fff;
+    padding: 30px;
+    width: 500px;
+    height: 70 0px;
+    border-radius: 12px;
+}
+
+.wrapper .register-box .box-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 30px;
+}
+
+.wrapper .register-box label {
+    font-weight: 600;
+}
+
+.wrapper .register-box input {
+    background: #F6F5F5;
+    border: none;
+    height: 40px;
+}
+
+.wrapper .register-box .box-bottom {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.wrapper .register-box .box-bottom .btn {
+    width: 200px;
+}
+
+.wrapper .register-box .box-bottom p {
+    color: #8F8F8F;
+    margin-top: 20px;
+}
+
+.wrapper .register-box .box-bottom a {
+    text-decoration: none;
+}

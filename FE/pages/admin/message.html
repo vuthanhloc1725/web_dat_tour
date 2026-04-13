@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../../assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../../assets/css/client/reset.css">
+
+    <link rel="stylesheet" href="../../assets/css/admin/baseAdmin.css   ">
+    <link rel="stylesheet" href="../../assets/css/admin/dashboard.css">
+    <link rel="stylesheet" href="../../assets/css/admin/headerAdmin.css">
+    <link rel="stylesheet" href="../../assets/css/admin/message.css">
+</head>
+
+<body class="message">
+    <header id="headerAdmin"></header>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xl-2">
+                <div id="dashboard"></div>
+            </div>
+            <div class="col-xl-10">
+                <div class="main-content">
+                    <div class="box-head"> <!-- về sau tách a component riêng và truyền tham số vào  -->
+                        <div class="box-head__content">
+                            <h1 class="box-head__title">Liên hệ của khách hàng</h1>
+                            <p class="box-head__desc">Quản lý tin nhắn của khách hàng</p>
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <div class="row" id="stat-box"></div>
+                    </div>
+                    <div class="search">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input class="search-bar" type="text" placeholder="Tìm kiếm từ khóa">
+                        </div>
+                    </div>
+                    <div class="message-tabs"></div>
+                    <div class="message-list"></div>
+                    <div class="row">
+                        <div class="col-12">
+                            <ul class="pagination justify-content-center" id="pagination"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="messageModal" class="message-modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+
+            <h2>Chi tiết tin nhắn</h2>
+
+            <div id="modalBody"></div>
+
+            <div class="modal-actions">
+                <button id="markReplied">Đánh dấu đã trả lời</button>
+                <button id="deleteMessage" data-id="">Xóa</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="../../assets/bootstrap/jquery.slim.min.js"></script>
+    <script src="../../assets/bootstrap/bootstrap.bundle.min.js"></script>
+
+    <script type="module">
+        import { loadAdminLayout } from "../../component/js/layoutAdmin.js";
+        import { setActive } from "../../component/js/active.js";
+        import "../../assets/js/admin/message/message.js"
+        import { initAuthAdmin } from "../../assets/js/auth/admin/headerAdmin.js"
+        await loadAdminLayout();
+        initAuthAdmin();
+        setActive();
+    </script>
+</body>
+
+</html>

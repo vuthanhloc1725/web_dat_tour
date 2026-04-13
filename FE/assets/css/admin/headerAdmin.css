@@ -1,0 +1,52 @@
+/* Header  */
+.header {
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.header .headerLogo {
+    display: flex;
+    align-items: center;
+}
+
+.header .headerLogo p {
+    font-weight: 600;
+    font-size: 20px;
+}
+
+.header .headerLogo img {
+    width: 70px;
+    height: 70px;
+    border-radius: 40px;
+    margin-right: 10px;
+}
+
+.header .log-out {
+    display: flex;
+    align-items: center;
+}
+
+.header .log-out p {
+    margin-right: 12px;
+    font-weight: 600;
+}
+
+.header .log-out button {
+    border: 1px solid #ddd;
+    background: #fff;
+    padding: 5px;
+    border-radius: 8px;
+}
+
+#usernameDisplay {
+    margin: 0 10px;
+}
+
+.header .log-out button i {
+    margin-right: 10px;
+}
+
+/* End Header */

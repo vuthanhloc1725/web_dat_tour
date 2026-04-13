@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../../assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../../assets/css/client/reset.css">
+    <link rel="stylesheet" href="../../assets/css/client/base.css">
+    <link rel="stylesheet" href="../../assets/css/client/style.css">
+</head>
+
+<body class="index">
+    <!-- Header -->
+    <header id="header"></header>
+    <!-- End Header -->
+    <!-- Section One -->
+    <div class="section-one">
+        <div class="container">
+            <div class="wrapper-one">
+                <h1 class="inner-title">Khám phá chuyến đi tiếp theo của bạn</h1>
+                <p class="inner-desc">Khám phá những điếm đến đẹp vòng quanh thế giói cùng chúng tôi</p>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="tìm điểm đến" class="search-input">
+                    <button class="btn search-btn">Tìm kiếm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Section One -->
+    <!-- Section Two -->
+    <div class="section-two">
+        <div class="container">
+            <h2 class="popular-tour">Các tour nổi bật</h2>
+            <div class="row" id="tour-list"></div>
+            <a href="tours.html" class="see-more">Xem thêm<i class="fa-solid fa-angles-right"></i></a>
+
+        </div>
+    </div>
+    <!-- End Section Two -->
+    <!-- Footer -->
+    <footer id="footer"></footer>
+    <!-- End Footer -->
+    <script src="../../assets/bootstrap/jquery.slim.min.js"></script>
+    <script src="../../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { loadLayout } from "../../component/js/loadPageUser.js";
+        import { setActive } from "../../component/js/active.js";
+        import { initAuth } from "../../assets/js/auth/client/header.js";
+
+        await loadLayout();   //doi header va footer load xog
+        setActive();
+        initAuth();           //sau do chay auth
+
+    </script>
+    <script type="module" src="../../assets/js/client/home.js"></script>
+
+</body>
+
+</html>

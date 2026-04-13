@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../../assets/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../../assets/css/client/reset.css">
+    <link rel="stylesheet" href="../../assets/css/client/base.css">
+    <link rel="stylesheet" href="../../assets/css/client/booking-history.css">
+</head>
+
+<body class="booking-history">
+    <header id="header"></header>
+    <div class="title-page">
+        <div class="container">
+            <h3 class="title">Lịch sử đặt tour</h3>
+            <p class="desc">Quản lý các chuyến đi của bạn</p>
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input class="search-bar" type="text" placeholder="Tìm kiếm tour đã đặt">
+            </div>
+        </div>
+    </div>
+    <div class="main">
+
+
+        <div class="container">
+            <div class="tab-container">
+                <button class="tab upcoming active">Chuyến đi sắp tới</button>
+                <button class="tab completed">Lịch sử</button>
+                <button class="tab cancelled">Đã hủy</button>
+            </div>
+            <div id="booking-list"></div>
+            <div class="row">
+                <div class="col-12">
+                    <ul class="pagination justify-content-center" id="pagination"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer id="footer"></footer>
+    <script src="../../assets/bootstrap/jquery.slim.min.js"></script>
+    <script src="../../assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script type="module">
+        import { loadLayout } from "../../component/js/loadPageUser.js";
+        import { setActive } from "../../component/js/active.js";
+        import { initAuth } from "../../assets/js/auth/client/header.js";
+        await loadLayout();
+        setActive();
+        initAuth();
+        import "../../assets/js/client/booking-history.js";
+    </script>
+
+</body>
+
+</html>
